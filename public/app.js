@@ -14,10 +14,12 @@ fetch("/config.json")
       const link = document.createElement("a");
       link.className = "button";
       link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
       link.style.animationDelay = `${index * 0.08}s`;
       link.textContent = url.replace(/^https?:\/\//, "");
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.location.href = url;
+      });
       linksContainer.appendChild(link);
     });
   })
