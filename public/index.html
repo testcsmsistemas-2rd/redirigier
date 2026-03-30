@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecciones</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap");
+
+      :root {
+        --bg: #f1efe9;
+        --ink: #1c1a15;
+        --accent: #0a6b6b;
+        --accent-soft: #cde8e6;
+        --card: #ffffff;
+        --shadow: rgba(28, 26, 21, 0.2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", "Segoe UI", Tahoma, sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at top, #fff 0%, #f1efe9 55%, #e9e4da 100%);
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 40px 24px 64px;
+        position: relative;
+        overflow: hidden;
+      }
+      body::before,
+      body::after {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(10, 107, 107, 0.2), transparent 60%);
+        z-index: 0;
+        filter: blur(2px);
+      }
+      body::before {
+        top: -120px;
+        left: -120px;
+      }
+      body::after {
+        bottom: -160px;
+        right: -140px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(28, 26, 21, 0.08);
+        padding: 36px;
+        max-width: 560px;
+        width: 100%;
+        border-radius: 18px;
+        box-shadow: 0 24px 60px var(--shadow);
+        position: relative;
+        z-index: 1;
+        animation: lift 0.6s ease;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(28, 26, 21, 0.6);
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-family: "Playfair Display", "Times New Roman", serif;
+        font-size: 34px;
+        margin: 0 0 12px;
+      }
+      p {
+        margin: 0 0 24px;
+        color: rgba(28, 26, 21, 0.72);
+        line-height: 1.6;
+      }
+      .links {
+        display: grid;
+        gap: 12px;
+      }
+      a.button {
+        display: block;
+        padding: 14px 18px;
+        border: 1px solid rgba(28, 26, 21, 0.12);
+        text-decoration: none;
+        color: var(--ink);
+        background: #fff;
+        border-radius: 12px;
+        font-weight: 500;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        box-shadow: 0 8px 18px rgba(28, 26, 21, 0.08);
+        animation: fadeUp 0.5s ease both;
+      }
+      a.button:hover {
+        transform: translateY(-2px);
+        border-color: rgba(10, 107, 107, 0.5);
+        box-shadow: 0 14px 30px rgba(10, 107, 107, 0.18);
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        margin-bottom: 20px;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes lift {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 600px) {
+        .card {
+          padding: 28px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="eyebrow">Portal rapido</div>
+      <h1>Redirecciones</h1>
+      <div class="tag">Accesos internos</div>
+      <p>Selecciona el destino al que quieres ir. Se abrira en una nueva pestaña.</p>
+      <div id="links" class="links"></div>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
